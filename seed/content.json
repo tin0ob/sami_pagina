@@ -1,0 +1,687 @@
+{
+  "schema": 2,
+  "updatedAt": "2026-12-14T22:27:29Z",
+  "pdfMode": "auto",
+  "pdfUpdatedAt": "2026-12-14T22:27:29Z",
+  "site": {
+    "brand": "Samuel Guajardo",
+    "role": {
+      "en": "Photography",
+      "es": "Fotografía"
+    },
+    "bio": {
+      "es": "Samuel Guajardo es un fotógrafo documental afincado en Barcelona. Su mirada recorre costas, retratos y escenas cotidianas buscando la luz que las hace irrepetibles. Trabaja con película de 35 mm y revelado propio: cree que el grano cuenta lo que los píxeles olvidan.",
+      "en": "Samuel Guajardo is a documentary photographer based in Barcelona. His eye wanders across coastlines, portraits and everyday scenes, chasing the light that makes each one unrepeatable. He shoots 35 mm film and develops it himself, convinced that grain tells what pixels forget."
+    },
+    "worksTitle": {
+      "en": "Selected works",
+      "es": "Obra"
+    },
+    "works": [
+      {
+        "es": "Luces del Sur — exposición individual, Galería Norte (2024)",
+        "en": "Luces del Sur — solo exhibition, Galería Norte (2024)"
+      },
+      {
+        "es": "Costas invisibles — serie para Revista Panorama (2023)",
+        "en": "Costas invisibles — photo series for Panorama Magazine (2023)"
+      },
+      {
+        "es": "Retratos de barrio — proyecto documental, Centro Cultural La Mina (2022)",
+        "en": "Retratos de barrio — documentary project, Centro Cultural La Mina (2022)"
+      },
+      {
+        "es": "Campaña Ciudad Viva — fotografía editorial (2021)",
+        "en": "Ciudad Viva campaign — editorial photography (2021)"
+      }
+    ],
+    "contactEmail": "samygebe@gmail.com",
+    "instagram": "https://www.instagram.com/gbesei",
+    "whatsapp": "",
+    "cvLabel": {
+      "en": "Download CV",
+      "es": "Descargar CV"
+    }
+  },
+  "cv": {
+    "name": "Samuel",
+    "title": "photo assistant CV",
+    "sectionTitle": "SELECTED PRODUCTIONS & CLIENTS",
+    "entries": [
+      {
+        "date": "Nov 2026",
+        "role": "1st Photo Assistant",
+        "production": "House of Wunder",
+        "credit": "Photographer: Patrick Art"
+      },
+      {
+        "date": "Oct 2026",
+        "role": "Lighting Assistant",
+        "production": "OMHU",
+        "credit": "Photographer: Benjamin Lund"
+      },
+      {
+        "date": "Oct 2026",
+        "role": "2nd Photo Assistant",
+        "production": "O4651 / A trip in a bag",
+        "credit": "Photographer: Maxim Brinckmann"
+      },
+      {
+        "date": "Oct 2026",
+        "role": "Photo Assistant",
+        "production": "Dr. Barbara Sturm",
+        "credit": "Photographer: Nerea Garro"
+      },
+      {
+        "date": "Sep 2026",
+        "role": "1st Photo Assistant",
+        "production": "Philo-Sofie Cashmere",
+        "credit": "Photographer: Andreas Hechenberger"
+      },
+      {
+        "date": "Sep 2026",
+        "role": "1st Photo Assistant",
+        "production": "SOMFY",
+        "credit": "Photographer: Alberto Escudero"
+      },
+      {
+        "date": "Jul 2026",
+        "role": "Photo Assistant",
+        "production": "The New York Times x Collien Fernandes",
+        "credit": "Photographer: Laura Stevens"
+      },
+      {
+        "date": "Sep 2025",
+        "role": "Lighting Assistant",
+        "production": "Netflix Documentary \"Rafa\"",
+        "credit": "DoP: Zach Heinzerling & Adam Uhl"
+      },
+      {
+        "date": "Feb 2025",
+        "role": "Photo Assistant",
+        "production": "Lascana UK",
+        "credit": "Photographer: Roger Weber"
+      },
+      {
+        "date": "Nov 2024",
+        "role": "Photo Assistant",
+        "production": "Armand Thiery",
+        "credit": "Photographer: Eric Vernazobres"
+      },
+      {
+        "date": "Jun 2024",
+        "role": "Photo Assistant",
+        "production": "Mauritius Leatherwear",
+        "credit": "Photographer: Uwe Körner"
+      },
+      {
+        "date": "Apr 2022",
+        "role": "Photo Assistant",
+        "production": "Massimo Dutti \"Man SS\"",
+        "credit": "Photographer: Quentin de Briey"
+      }
+    ],
+    "footer": "samygebe@gmail.com · @gbesei"
+  },
+  "media": [
+    {
+      "id": "p-r1-01801-0014",
+      "file": "/images/r1-01801-0014.jpg",
+      "thumb": "/thumbs/r1-01801-0014.jpg",
+      "pdfFile": "/pdf-images/r1-01801-0014.jpg",
+      "width": 2433,
+      "height": 3601,
+      "originalName": "R1-01801-0014.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": true,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-02033-0035",
+      "file": "/images/r1-02033-0035.jpg",
+      "thumb": "/thumbs/r1-02033-0035.jpg",
+      "pdfFile": "/pdf-images/r1-02033-0035.jpg",
+      "width": 2433,
+      "height": 3601,
+      "originalName": "R1-02033-0035.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": true,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-02034-0003",
+      "file": "/images/r1-02034-0003.jpg",
+      "thumb": "/thumbs/r1-02034-0003.jpg",
+      "pdfFile": "/pdf-images/r1-02034-0003.jpg",
+      "width": 2433,
+      "height": 3601,
+      "originalName": "R1-02034-0003.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": true,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-02086-010a",
+      "file": "/images/r1-02086-010a.jpg",
+      "thumb": "/thumbs/r1-02086-010a.jpg",
+      "pdfFile": "/pdf-images/r1-02086-010a.jpg",
+      "width": 2433,
+      "height": 3601,
+      "originalName": "R1-02086-010A.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": true,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-02086-024a",
+      "file": "/images/r1-02086-024a.jpg",
+      "thumb": "/thumbs/r1-02086-024a.jpg",
+      "pdfFile": "/pdf-images/r1-02086-024a.jpg",
+      "width": 2433,
+      "height": 3601,
+      "originalName": "R1-02086-024A.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": true,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-02572-0028-2",
+      "file": "/images/r1-02572-0028-2.jpg",
+      "thumb": "/thumbs/r1-02572-0028-2.jpg",
+      "pdfFile": "/pdf-images/r1-02572-0028-2.jpg",
+      "width": 2433,
+      "height": 3601,
+      "originalName": "R1-02572-0028 2.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": true,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-02572-0031-2",
+      "file": "/images/r1-02572-0031-2.jpg",
+      "thumb": "/thumbs/r1-02572-0031-2.jpg",
+      "pdfFile": "/pdf-images/r1-02572-0031-2.jpg",
+      "width": 3601,
+      "height": 2433,
+      "originalName": "R1-02572-0031 2.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": true,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-02572-0034-2",
+      "file": "/images/r1-02572-0034-2.jpg",
+      "thumb": "/thumbs/r1-02572-0034-2.jpg",
+      "pdfFile": "/pdf-images/r1-02572-0034-2.jpg",
+      "width": 3601,
+      "height": 2433,
+      "originalName": "R1-02572-0034 2.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": true,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-02572-0037",
+      "file": "/images/r1-02572-0037.jpg",
+      "thumb": "/thumbs/r1-02572-0037.jpg",
+      "pdfFile": "/pdf-images/r1-02572-0037.jpg",
+      "width": 2433,
+      "height": 3601,
+      "originalName": "R1-02572-0037.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": true,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-02850-0022",
+      "file": "/images/r1-02850-0022.jpg",
+      "thumb": "/thumbs/r1-02850-0022.jpg",
+      "pdfFile": "/pdf-images/r1-02850-0022.jpg",
+      "width": 2433,
+      "height": 3601,
+      "originalName": "R1-02850-0022.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": true,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-02850-0030",
+      "file": "/images/r1-02850-0030.jpg",
+      "thumb": "/thumbs/r1-02850-0030.jpg",
+      "pdfFile": "/pdf-images/r1-02850-0030.jpg",
+      "width": 2433,
+      "height": 3601,
+      "originalName": "R1-02850-0030.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": true,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-02850-005a",
+      "file": "/images/r1-02850-005a.jpg",
+      "thumb": "/thumbs/r1-02850-005a.jpg",
+      "pdfFile": "/pdf-images/r1-02850-005a.jpg",
+      "width": 2433,
+      "height": 3601,
+      "originalName": "R1-02850-005A.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": true,
+      "source": "seed"
+    },
+    {
+      "id": "p-samy-014-36-de-36",
+      "file": "/images/samy-014-36-de-36.jpg",
+      "thumb": "/thumbs/samy-014-36-de-36.jpg",
+      "pdfFile": "/pdf-images/samy-014-36-de-36.jpg",
+      "width": 2433,
+      "height": 3601,
+      "originalName": "samy 014  -  (36 de 36).jpg",
+      "alt": "",
+      "caption": "",
+      "pdf": true,
+      "source": "seed"
+    },
+    {
+      "id": "p-kodak-eb2-35mm-9",
+      "file": "/images/kodak-eb2-35mm-9.jpg",
+      "thumb": "/thumbs/kodak-eb2-35mm-9.jpg",
+      "pdfFile": "/pdf-images/kodak-eb2-35mm-9.jpg",
+      "width": 1863,
+      "height": 2815,
+      "originalName": "Kodak EB2 35mm-9.jpg",
+      "alt": "",
+      "caption": "",
+      "pdf": true,
+      "source": "seed"
+    },
+    {
+      "id": "p-3803",
+      "file": "/images/3803.jpg",
+      "thumb": "/thumbs/3803.jpg",
+      "pdfFile": "/pdf-images/3803.jpg",
+      "width": 1228,
+      "height": 1818,
+      "originalName": "3803 copia.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-02572-0026",
+      "file": "/images/r1-02572-0026.jpg",
+      "thumb": "/thumbs/r1-02572-0026.jpg",
+      "pdfFile": "/pdf-images/r1-02572-0026.jpg",
+      "width": 3601,
+      "height": 2433,
+      "originalName": "R1-02572-0026.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-02572-0027",
+      "file": "/images/r1-02572-0027.jpg",
+      "thumb": "/thumbs/r1-02572-0027.jpg",
+      "pdfFile": "/pdf-images/r1-02572-0027.jpg",
+      "width": 2433,
+      "height": 3601,
+      "originalName": "R1-02572-0027.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-02572-0028",
+      "file": "/images/r1-02572-0028.jpg",
+      "thumb": "/thumbs/r1-02572-0028.jpg",
+      "pdfFile": "/pdf-images/r1-02572-0028.jpg",
+      "width": 2433,
+      "height": 3601,
+      "originalName": "R1-02572-0028.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-02572-0030",
+      "file": "/images/r1-02572-0030.jpg",
+      "thumb": "/thumbs/r1-02572-0030.jpg",
+      "pdfFile": "/pdf-images/r1-02572-0030.jpg",
+      "width": 3601,
+      "height": 2433,
+      "originalName": "R1-02572-0030.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-02572-0031",
+      "file": "/images/r1-02572-0031.jpg",
+      "thumb": "/thumbs/r1-02572-0031.jpg",
+      "pdfFile": "/pdf-images/r1-02572-0031.jpg",
+      "width": 3601,
+      "height": 2433,
+      "originalName": "R1-02572-0031.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-02572-0033",
+      "file": "/images/r1-02572-0033.jpg",
+      "thumb": "/thumbs/r1-02572-0033.jpg",
+      "pdfFile": "/pdf-images/r1-02572-0033.jpg",
+      "width": 3601,
+      "height": 2433,
+      "originalName": "R1-02572-0033.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-02572-0035",
+      "file": "/images/r1-02572-0035.jpg",
+      "thumb": "/thumbs/r1-02572-0035.jpg",
+      "pdfFile": "/pdf-images/r1-02572-0035.jpg",
+      "width": 3601,
+      "height": 2433,
+      "originalName": "R1-02572-0035.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-02572-0036",
+      "file": "/images/r1-02572-0036.jpg",
+      "thumb": "/thumbs/r1-02572-0036.jpg",
+      "pdfFile": "/pdf-images/r1-02572-0036.jpg",
+      "width": 2433,
+      "height": 3601,
+      "originalName": "R1-02572-0036.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-04022-0016",
+      "file": "/images/r1-04022-0016.jpg",
+      "thumb": "/thumbs/r1-04022-0016.jpg",
+      "pdfFile": "/pdf-images/r1-04022-0016.jpg",
+      "width": 2433,
+      "height": 3601,
+      "originalName": "R1-04022-0016 copia.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-04022-0017",
+      "file": "/images/r1-04022-0017.jpg",
+      "thumb": "/thumbs/r1-04022-0017.jpg",
+      "pdfFile": "/pdf-images/r1-04022-0017.jpg",
+      "width": 2433,
+      "height": 3601,
+      "originalName": "R1-04022-0017 copia.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-04022-0019",
+      "file": "/images/r1-04022-0019.jpg",
+      "thumb": "/thumbs/r1-04022-0019.jpg",
+      "pdfFile": "/pdf-images/r1-04022-0019.jpg",
+      "width": 2433,
+      "height": 3601,
+      "originalName": "R1-04022-0019 copia.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-04022-0020",
+      "file": "/images/r1-04022-0020.jpg",
+      "thumb": "/thumbs/r1-04022-0020.jpg",
+      "pdfFile": "/pdf-images/r1-04022-0020.jpg",
+      "width": 2433,
+      "height": 3601,
+      "originalName": "R1-04022-0020 copia.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-04022-0021",
+      "file": "/images/r1-04022-0021.jpg",
+      "thumb": "/thumbs/r1-04022-0021.jpg",
+      "pdfFile": "/pdf-images/r1-04022-0021.jpg",
+      "width": 3601,
+      "height": 2433,
+      "originalName": "R1-04022-0021 copia.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-04022-0023",
+      "file": "/images/r1-04022-0023.jpg",
+      "thumb": "/thumbs/r1-04022-0023.jpg",
+      "pdfFile": "/pdf-images/r1-04022-0023.jpg",
+      "width": 2433,
+      "height": 3601,
+      "originalName": "R1-04022-0023 copia.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-04022-0024",
+      "file": "/images/r1-04022-0024.jpg",
+      "thumb": "/thumbs/r1-04022-0024.jpg",
+      "pdfFile": "/pdf-images/r1-04022-0024.jpg",
+      "width": 2433,
+      "height": 3601,
+      "originalName": "R1-04022-0024 copia.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-04022-0025",
+      "file": "/images/r1-04022-0025.jpg",
+      "thumb": "/thumbs/r1-04022-0025.jpg",
+      "pdfFile": "/pdf-images/r1-04022-0025.jpg",
+      "width": 3601,
+      "height": 2433,
+      "originalName": "R1-04022-0025 copia.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-04022-0026",
+      "file": "/images/r1-04022-0026.jpg",
+      "thumb": "/thumbs/r1-04022-0026.jpg",
+      "pdfFile": "/pdf-images/r1-04022-0026.jpg",
+      "width": 3601,
+      "height": 2433,
+      "originalName": "R1-04022-0026 copia.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-04022-0027",
+      "file": "/images/r1-04022-0027.jpg",
+      "thumb": "/thumbs/r1-04022-0027.jpg",
+      "pdfFile": "/pdf-images/r1-04022-0027.jpg",
+      "width": 2433,
+      "height": 3601,
+      "originalName": "R1-04022-0027 copia.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-04022-0032",
+      "file": "/images/r1-04022-0032.jpg",
+      "thumb": "/thumbs/r1-04022-0032.jpg",
+      "pdfFile": "/pdf-images/r1-04022-0032.jpg",
+      "width": 3601,
+      "height": 2433,
+      "originalName": "R1-04022-0032 copia.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-04022-004a",
+      "file": "/images/r1-04022-004a.jpg",
+      "thumb": "/thumbs/r1-04022-004a.jpg",
+      "pdfFile": "/pdf-images/r1-04022-004a.jpg",
+      "width": 2433,
+      "height": 3601,
+      "originalName": "R1-04022-004A copia.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-04022-006a",
+      "file": "/images/r1-04022-006a.jpg",
+      "thumb": "/thumbs/r1-04022-006a.jpg",
+      "pdfFile": "/pdf-images/r1-04022-006a.jpg",
+      "width": 3601,
+      "height": 2433,
+      "originalName": "R1-04022-006A copia.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-04022-007a",
+      "file": "/images/r1-04022-007a.jpg",
+      "thumb": "/thumbs/r1-04022-007a.jpg",
+      "pdfFile": "/pdf-images/r1-04022-007a.jpg",
+      "width": 3601,
+      "height": 2433,
+      "originalName": "R1-04022-007A copia.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-04022-008a",
+      "file": "/images/r1-04022-008a.jpg",
+      "thumb": "/thumbs/r1-04022-008a.jpg",
+      "pdfFile": "/pdf-images/r1-04022-008a.jpg",
+      "width": 3601,
+      "height": 2433,
+      "originalName": "R1-04022-008A copia.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-04022-009a",
+      "file": "/images/r1-04022-009a.jpg",
+      "thumb": "/thumbs/r1-04022-009a.jpg",
+      "pdfFile": "/pdf-images/r1-04022-009a.jpg",
+      "width": 3601,
+      "height": 2433,
+      "originalName": "R1-04022-009A copia.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-04022-011a",
+      "file": "/images/r1-04022-011a.jpg",
+      "thumb": "/thumbs/r1-04022-011a.jpg",
+      "pdfFile": "/pdf-images/r1-04022-011a.jpg",
+      "width": 3601,
+      "height": 2433,
+      "originalName": "R1-04022-011A copia.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-04022-014a",
+      "file": "/images/r1-04022-014a.jpg",
+      "thumb": "/thumbs/r1-04022-014a.jpg",
+      "pdfFile": "/pdf-images/r1-04022-014a.jpg",
+      "width": 2433,
+      "height": 3601,
+      "originalName": "R1-04022-014A copia.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-04172-0006",
+      "file": "/images/r1-04172-0006.jpg",
+      "thumb": "/thumbs/r1-04172-0006.jpg",
+      "pdfFile": "/pdf-images/r1-04172-0006.jpg",
+      "width": 2433,
+      "height": 3601,
+      "originalName": "R1-04172-0006 copia.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    },
+    {
+      "id": "p-r1-04172-0017",
+      "file": "/images/r1-04172-0017.jpg",
+      "thumb": "/thumbs/r1-04172-0017.jpg",
+      "pdfFile": "/pdf-images/r1-04172-0017.jpg",
+      "width": 2433,
+      "height": 3601,
+      "originalName": "R1-04172-0017.JPG",
+      "alt": "",
+      "caption": "",
+      "pdf": false,
+      "source": "seed"
+    }
+  ]
+}

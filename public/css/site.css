@@ -1,0 +1,296 @@
+/* --------------------------------------------------------------------------
+   Samuel Guajardo — portfolio
+   Based on the original repo design: fixed background with the inverted EN
+   mode, logo hero, photo strip and biography. The carousel is replaced by a
+   vertical scroll; contact links follow the Patri-site footer format.
+   -------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('/fonts/playfair-display-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('/fonts/playfair-display-italic.woff2') format('woff2');
+}
+
+:root {
+  --font: 'Playfair Display', Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  color: #0a0a0a;
+  background: #f2eee5;
+}
+body.en { color: #f5f5f5; }
+
+h1, h2, h3 { font-weight: 600; }
+
+/* ---------- static site background: one image, fixed, fills the display ---------- */
+.site-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url('/backgrounds/fondo3.jpg') center / cover no-repeat;
+}
+body.en .site-bg { filter: invert(1); }
+
+/* ---------- panels ---------- */
+.panel {
+  height: 100vh;
+  height: 100svh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---------- section 1: hero ---------- */
+.hero { overflow: hidden; }
+
+.logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  height: min(40vh, 62vw);
+  width: auto;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 1.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  font-size: 1.6rem;
+  color: #0a0a0a;
+  text-shadow: 0 1px 4px rgba(255, 255, 255, .6);
+  animation: bob 2s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translate(-50%, 0); }
+  50%      { transform: translate(-50%, .5rem); }
+}
+
+/* ---------- english mode: hero ---------- */
+body.en .logo { filter: invert(1) drop-shadow(0 2px 8px rgba(0, 0, 0, .45)); }
+body.en .scroll-hint {
+  color: #f5f5f5;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .65);
+}
+
+/* ---------- intro reveal: logo + hint fade in 3s after load ---------- */
+.logo, .scroll-hint {
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+body.hero-revealed .logo,
+body.hero-revealed .scroll-hint { opacity: 1; }
+
+/* ---------- language toggle ---------- */
+.lang-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 50;
+  display: flex;
+  gap: .25rem;
+  padding: .3rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .4);
+  border: 1px solid rgba(255, 255, 255, .3);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.lang-toggle button {
+  font-family: inherit;
+  font-size: .85rem;
+  letter-spacing: .05em;
+  padding: .3rem .7rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.lang-toggle button.active {
+  background: #fff;
+  color: #111;
+}
+
+/* ---------- section 2: vertical gallery (was the carousel) ---------- */
+.gallery { position: relative; }
+
+.photo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: 0 5vw;
+}
+.photo img {
+  display: block;
+  max-height: 78vh;
+  max-height: 78svh;
+  max-width: 86vw;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ---------- section 3: bio ---------- */
+.bio-panel {
+  --bio-bg: #fff;
+  --bio-fg: #111;
+  height: auto;
+  min-height: 100svh;
+  color: var(--bio-fg);
+  display: flex;
+  padding: 4rem 1.5rem;
+}
+.bio-inner {
+  margin: auto 0;
+  width: max(15rem, 42vw);
+  text-align: left;
+}
+.bio-inner h2 { font-size: clamp(1.6rem, 3vw, 3rem); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 1.5rem; }
+.bio-inner p  { font-size: clamp(1.05rem, 1.15vw, 1.35rem); line-height: 1.75; }
+.bio-inner h3 { margin-top: 2.5rem; font-size: clamp(1rem, 1.1vw, 1.2rem); letter-spacing: .25em; text-transform: uppercase; }
+.bio-inner ul { list-style: none; padding: 0; margin: 1rem 0 0; }
+.bio-inner li { font-size: clamp(.95rem, 1.05vw, 1.25rem); line-height: 1.9; opacity: .9; }
+
+/* english mode: bio text goes white over the inverted photo */
+body.en .bio-panel {
+  --bio-bg: #111;
+  --bio-fg: #fff;
+}
+
+/* ---------- language-specific content ---------- */
+.lng-en { display: none; }
+body.en .lng-es { display: none; }
+body.en .lng-en { display: block; }
+
+/* ---------- footer: Patri-site format (Instagram / email / WhatsApp / CV) ---------- */
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .2rem;
+  padding: 2.6rem 1.5rem 3rem;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  background: #050505;
+  color: #f5f5f5;
+  text-align: center;
+}
+.footer-brand {
+  margin: 0;
+  font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.footer-role {
+  margin: .3rem 0 0;
+  font-size: .58rem;
+  font-weight: 600;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  opacity: .5;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .9rem 1.8rem;
+  margin-top: 1.3rem;
+  font-size: .78rem;
+  letter-spacing: .03em;
+}
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: inherit;
+  opacity: .72;
+  text-decoration: none;
+  transition: opacity .2s ease;
+}
+.footer-link:hover { opacity: 1; }
+.footer-link svg { width: 1.05rem; height: 1.05rem; flex: none; }
+.footer-link[hidden] { display: none; }
+
+/* ---------- dots navigation ---------- */
+.dots {
+  position: fixed;
+  right: 1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: .9rem;
+}
+.dots button {
+  width: .55rem;
+  height: .55rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  mix-blend-mode: difference;
+  opacity: .45;
+  cursor: pointer;
+  transition: opacity .2s, transform .2s;
+}
+.dots button.active { opacity: 1; transform: scale(1.35); }
+
+/* ---------- no-JS fallback ---------- */
+.noscript {
+  position: fixed;
+  inset: auto 1rem 1rem 1rem;
+  z-index: 100;
+  padding: 1rem;
+  border-radius: .75rem;
+  background: #111;
+  color: #f5f5f5;
+  font-family: system-ui, sans-serif;
+  text-align: center;
+}
+.noscript a { color: #fff; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 640px) {
+  .lang-toggle { top: .6rem; right: .6rem; }
+  .photo { padding: 0 3vw; }
+  .photo img { max-width: 86vw; }
+  .bio-panel { padding: 3rem 1.25rem; }
+  .footer-links { gap: 1rem 1.25rem; font-size: .7rem; }
+  .footer-link span { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}

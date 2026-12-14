@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Portfolio admin</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/space-grotesk-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="admin-body">
+
+  <!-- Login -->
+  <div class="login-view" id="login-view">
+    <div class="login-art" aria-hidden="true"></div>
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="/assets/logo.svg" alt="" width="42" height="46">
+        <div>
+          <strong>Samuel</strong>
+          <span>Portfolio admin</span>
+        </div>
+      </div>
+      <p class="eyebrow">Private area</p>
+      <h1>Welcome back.</h1>
+      <p class="login-copy">Enter the password to manage the website, photos, CV and PDF.</p>
+      <form id="login-form" novalidate>
+        <label class="field-label" for="login-password">Password</label>
+        <div class="password-row">
+          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Your admin password" required autofocus>
+          <button class="btn btn-dark" type="submit" id="login-submit">Enter</button>
+        </div>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+      </form>
+      <a class="login-back" href="/">← Back to portfolio</a>
+    </div>
+  </div>
+
+  <!-- Admin app -->
+  <div class="app-view" id="app-view" hidden>
+    <header class="admin-header">
+      <button class="admin-brand" type="button" id="admin-brand" data-goto-tab="content" aria-label="Studio admin home">
+        <img src="/assets/logo.svg" alt="" width="28" height="31">
+        <span><strong>Studio admin</strong><small>sami.c0ns.gripe</small></span>
+      </button>
+
+      <nav class="admin-tabs" id="admin-tabs" aria-label="Admin sections">
+        <button class="admin-tab is-active" type="button" data-tab="content" aria-selected="true">Site content</button>
+        <button class="admin-tab" type="button" data-tab="images" aria-selected="false">Images <span class="tab-count" id="tab-media-count">0</span></button>
+        <button class="admin-tab" type="button" data-tab="cv" aria-selected="false">CV &amp; PDF</button>
+      </nav>
+
+      <div class="admin-header-actions">
+        <a class="header-link" href="/" target="_blank" rel="noopener">View site ↗</a>
+        <button class="header-link" type="button" id="logout-btn">Log out</button>
+      </div>
+    </header>
+
+    <div class="save-bar" id="save-bar">
+      <div class="save-state">
+        <span class="save-dot" aria-hidden="true"></span>
+        <span id="save-text">All changes saved</span>
+      </div>
+      <div class="save-actions">
+        <button class="btn btn-quiet" type="button" id="discard-btn" disabled>Discard</button>
+        <button class="btn btn-accent" type="button" id="save-btn" disabled>Save changes</button>
+      </div>
+    </div>
+
+    <main class="admin-main">
+
+      <!-- Site content -->
+      <section class="tab-panel" id="panel-content" data-panel="content">
+        <div class="panel-heading">
+          <p class="eyebrow">Website</p>
+          <h1>Site content</h1>
+          <p>Edit every word on the public site in English and Spanish. Changes go live when you press <strong>Save changes</strong>.</p>
+        </div>
+        <div id="content-form"></div>
+      </section>
+
+      <!-- Images -->
+      <section class="tab-panel" id="panel-images" data-panel="images" hidden>
+        <div class="panel-heading">
+          <p class="eyebrow">Gallery</p>
+          <h1>Photos</h1>
+          <p>Add, remove and order the images in the vertical gallery. Mark which ones should appear in the CV's auto-fitting grid.</p>
+        </div>
+
+        <div class="images-tools">
+          <div class="upload-box" id="drop-zone">
+            <div class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="upload-copy">
+              <strong>Add photos</strong>
+              <span>Drop JPG, PNG, WebP or AVIF here, or <button class="inline-link" type="button" id="choose-images">choose files</button>.</span>
+              <small>Up to 8 at once · 20 MB each · large images are optimised automatically</small>
+            </div>
+            <input type="file" id="image-input" accept="image/jpeg,image/png,image/webp,image/avif" multiple hidden>
+            <label class="check-row">
+              <input type="checkbox" id="upload-in-pdf">
+              <span>Also add new photos to the CV image grid</span>
+            </label>
+            <div class="upload-status" id="upload-status" role="status" hidden></div>
+          </div>
+
+          <div class="media-toolbar">
+            <div class="segmented" id="media-filters" role="group" aria-label="Filter photos">
+              <button type="button" class="is-active" data-media-filter="all">All <span id="count-all">0</span></button>
+              <button type="button" data-media-filter="pdf">In CV grid <span id="count-pdf">0</span></button>
+            </div>
+            <p class="toolbar-note">Order matters: use ↑ ↓ on each photo. <strong>Save changes</strong> applies order, descriptions, CV selection and removals.</p>
+          </div>
+        </div>
+
+        <div class="media-grid" id="media-grid"></div>
+        <div class="empty-state" id="media-empty" hidden>
+          <strong>No photos here yet.</strong>
+          <span>Add the first image using the box above.</span>
+        </div>
+      </section>
+
+      <!-- CV & PDF -->
+      <section class="tab-panel" id="panel-cv" data-panel="cv" hidden>
+        <div class="panel-heading">
+          <p class="eyebrow">Curriculum</p>
+          <h1>CV &amp; PDF</h1>
+          <p>This is the file served at <code>/portfolio.pdf</code>. Edit the entries and the layout is rebuilt automatically, or upload a replacement PDF.</p>
+        </div>
+
+        <div class="pdf-card" id="pdf-card">
+          <div class="pdf-card-main">
+            <span class="pdf-mark">PDF</span>
+            <div>
+              <h2 id="pdf-title">Generated from your CV entries</h2>
+              <p id="pdf-description"></p>
+              <p class="pdf-meta" id="pdf-meta"></p>
+            </div>
+          </div>
+          <div class="pdf-card-actions">
+            <a class="btn btn-outline btn-small" id="pdf-preview" href="/portfolio.pdf" target="_blank" rel="noopener">Preview</a>
+            <a class="btn btn-outline btn-small" id="pdf-download" href="/portfolio.pdf" download>Download</a>
+            <label class="btn btn-dark btn-small" for="pdf-input" id="pdf-upload-label">Upload replacement PDF</label>
+            <input type="file" id="pdf-input" accept="application/pdf,.pdf" hidden>
+            <button class="btn btn-dark btn-small" type="button" id="pdf-generate">Generate from CV entries</button>
+            <button class="btn btn-outline btn-small danger-text" type="button" id="pdf-remove" hidden>Remove custom PDF</button>
+          </div>
+          <p class="pdf-note" id="pdf-note"></p>
+        </div>
+
+        <div class="card">
+          <div class="card-heading">
+            <div>
+              <h2>CV cover</h2>
+              <p>Text at the top of the PDF. The first page holds the list; selected photos fill the following pages.</p>
+            </div>
+          </div>
+          <div class="cv-meta-grid">
+            <label class="field">
+              <span class="field-label">Name</span>
+              <input type="text" data-cv-meta="name" maxlength="100" placeholder="Samuel">
+            </label>
+            <label class="field">
+              <span class="field-label">Subtitle</span>
+              <input type="text" data-cv-meta="title" maxlength="140" placeholder="photo assistant CV">
+            </label>
+            <label class="field field-wide">
+              <span class="field-label">Section heading</span>
+              <input type="text" data-cv-meta="sectionTitle" maxlength="180" placeholder="SELECTED PRODUCTIONS &amp; CLIENTS">
+            </label>
+            <label class="field field-wide">
+              <span class="field-label">Footer <span class="field-hint">email, Instagram, phone…</span></span>
+              <input type="text" data-cv-meta="footer" maxlength="240">
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-heading">
+            <div>
+              <h2>Selected productions &amp; clients</h2>
+              <p>Each line becomes an entry on the CV: date, role, production — credit. Long lines wrap and pages are added automatically.</p>
+            </div>
+            <button class="btn btn-dark btn-small" type="button" id="add-cv-entry">+ Add entry</button>
+          </div>
+          <div class="cv-list-head" aria-hidden="true">
+            <span>Date</span><span>Role</span><span>Production / client</span><span>Credit</span><span></span>
+          </div>
+          <div class="cv-entries" id="cv-entries"></div>
+          <div class="empty-state" id="cv-empty" hidden>
+            <strong>No entries yet.</strong>
+            <span>Add your first production to start building the CV.</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

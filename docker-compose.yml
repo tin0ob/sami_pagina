@@ -1,0 +1,29 @@
+# Standalone Docker setup for the portfolio.
+# On the shared droplet, the host Caddy proxies sami.c0ns.gripe to
+# 127.0.0.1:3005; deploy-droplet.sh runs this image with plain Docker.
+services:
+  sami-site:
+    build: .
+    image: sami-site:latest
+    container_name: sami-site
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATA_DIR: /app/data
+      TZ: Europe/Madrid
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-sami123}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+    ports:
+      - "127.0.0.1:${HOST_PORT:-3005}:3000"
+    volumes:
+      - sami-data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  sami-data:

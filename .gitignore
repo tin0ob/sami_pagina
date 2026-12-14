@@ -1,0 +1,9 @@
+node_modules/
+data/
+.npm-cache/
+.env
+.env.local
+*.log
+test-results/
+playwright-report/
+.DS_Store
