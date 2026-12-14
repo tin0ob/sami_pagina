@@ -8,7 +8,7 @@ A complete portfolio for Samuel: the **original repo design** with its fixed *fo
 
 The public site deliberately follows the original `index.html` from the repo:
 
-- Fixed background image (`fondo/fondo3`) with the **negative/inverted background and logo when switching to English** (`body.en`).
+- Fixed background image (`fondo/fondo3`) with the **negative/inverted version when switching to English** (`body.en`): background, logo, every gallery photo, the biography text and the footer all invert.
 - Only the original language toggle (ES/EN) and dots navigation are fixed on top — no top bar, no chapter cards, no extra panels.
 - The logo hero with its scroll hint and 3-second reveal.
 - The old horizontal carousel is replaced by a **vertical scroll**: every photo occupies its own screen and is scaled to fit (`max-height: 78svh; max-width: 86vw`), with no captions or extra chrome on top of the picture.

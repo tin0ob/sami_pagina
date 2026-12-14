@@ -152,6 +152,7 @@ body.hero-revealed .scroll-hint { opacity: 1; }
   height: auto;
   object-fit: contain;
 }
+body.en .photo img { filter: invert(1); }
 
 /* ---------- section 3: bio ---------- */
 .bio-panel {
@@ -197,6 +198,7 @@ body.en .lng-en { display: block; }
   color: #f5f5f5;
   text-align: center;
 }
+body.en .site-footer { filter: invert(1); }
 .footer-brand {
   margin: 0;
   font-size: clamp(1.55rem, 2.4vw, 2.05rem);
