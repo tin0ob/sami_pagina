@@ -85,6 +85,7 @@ function validateCv(input) {
     name: singleLine(source.name, 100),
     title: singleLine(source.title, 140),
     sectionTitle: singleLine(source.sectionTitle, 180),
+    btsTitle: singleLine(source.btsTitle, 80),
     entries,
     footer: singleLine(source.footer, 240),
   };

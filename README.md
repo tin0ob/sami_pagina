@@ -11,7 +11,7 @@ The public site deliberately follows the original `index.html` from the repo:
 - Fixed background image (`fondo/fondo3`) with the **negative/inverted version when switching to English** (`body.en`): background, logo, every gallery photo, the biography text and the footer all invert.
 - Only the original language toggle (ES/EN) and dots navigation are fixed on top — no top bar, no chapter cards, no extra panels.
 - The logo hero with its scroll hint and 3-second reveal.
-- The old horizontal carousel is replaced by a **vertical scroll**: every photo occupies its own screen and is scaled to fit (`max-height: 78svh; max-width: 86vw`), with no captions or extra chrome on top of the picture.
+- The old horizontal carousel is replaced by a **vertical scroll**: every photo keeps its ratio and fits the viewport (`max-height: 78svh; max-width: 86vw`), with compact spacing between pictures and no captions or extra chrome on top of them.
 - At the end: the biography with the **Obra / Selected works** list, then a footer in the **Patri-site format** — centred wordmark, small subtitle and a row of icon + text links for **Instagram, email, WhatsApp and CV**. On small screens the labels collapse to icons, like Patri's footer.
 - The languages are Spanish by default, English via the toggle. The chosen language is stored in `localStorage` (`sg:lang`).
 
@@ -85,9 +85,9 @@ The public gallery and the PDF grid are built in the order shown in the admin.
 
 ### CV & PDF
 
-- **CV cover:** name, subtitle, section heading and footer.
+- **CV cover:** name, subtitle, **page 2 heading** (`BTS` by default, shown top-left above the photo grid with the same size as the CV subtitle), section heading and footer.
 - **Selected productions & clients:** add, edit, reorder or remove entries (date, role, production/client, credit). Empty entries are ignored. Long lines wrap and extra pages are added automatically.
-- The generated PDF is A4. Page 1 is the typographic CV. The following pages are an auto-fitting, justified grid of all photos marked **CV grid**. Rows are balanced automatically so the last row is not an orphaned giant image; more photos create more pages.
+- The generated PDF is A4. Page 1 is the typographic CV. Page 2 starts with the editable heading (`BTS`), then an auto-fitting, justified grid of all photos marked **CV grid**. Rows are balanced automatically so the last row is not an orphaned giant image; if the grid can fit with a small reduction it stays on the heading page, otherwise more pages are added.
 - **Upload replacement PDF:** replaces `/portfolio.pdf` immediately with a hand-designed PDF (max 30 MB). It is validated to start with `%PDF-`.
 - **Generate from CV entries / Rebuild from CV entries:** regenerates the PDF and removes any custom upload.
 - **Remove custom PDF:** deletes the uploaded file and restores the generated CV.

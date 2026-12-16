@@ -76,6 +76,7 @@ test('portfolio site: public pages, auth, content, media, PDF and safety', async
       assert.equal(content.json.site.brand, 'Samuel Guajardo');
       assert.equal(content.json.site.contactEmail, 'samygebe@gmail.com');
       assert.equal(content.json.site.works.length, 4);
+      assert.equal(content.json.cv.btsTitle, 'BTS');
       assert.equal(content.json.cv.footer, 'samygebe@gmail.com · @gbesei');
       assert.equal(content.json.cv.entries.length, 12);
       assert.equal(content.json.media.length, 43);
@@ -96,6 +97,7 @@ test('portfolio site: public pages, auth, content, media, PDF and safety', async
         assert.match(text, /House of Wunder/);
         assert.match(text, /Netflix Documentary/);
         assert.match(text, /Mauritius Leatherwear/);
+        assert.match(text, /BTS/);
       }
 
       const siteJs = await request(ctx.base, 'GET', '/site-content.js');
@@ -185,6 +187,7 @@ test('portfolio site: public pages, auth, content, media, PDF and safety', async
       const next = structuredClone(data.json.content);
       next.site.bio.en = 'Updated biography for the test.';
       next.site.works.unshift({ es: 'Obra de prueba', en: 'Test work' });
+      next.cv.btsTitle = 'Behind the scenes';
       next.cv.entries.unshift({
         date: 'Dec 2026', role: 'Test Assistant', production: 'Studio Test', credit: 'Photographer: Test Person',
       });
@@ -193,6 +196,7 @@ test('portfolio site: public pages, auth, content, media, PDF and safety', async
       assert.equal(saved.response.status, 200);
       assert.equal(saved.json.content.site.bio.en, 'Updated biography for the test.');
       assert.equal(saved.json.content.site.works[0].en, 'Test work');
+      assert.equal(saved.json.content.cv.btsTitle, 'Behind the scenes');
       assert.equal(saved.json.content.cv.entries.length, 13);
       assert.notEqual(saved.json.content.pdfUpdatedAt, oldPdfUpdatedAt);
       assert.equal(saved.json.pdf.mode, 'auto');
@@ -207,6 +211,7 @@ test('portfolio site: public pages, auth, content, media, PDF and safety', async
       if (text) {
         assert.match(text, /Test Assistant/);
         assert.match(text, /Studio Test/);
+        assert.match(text, /BEHIND THE SCENES/);
       }
       const onDisk = await fsp.readFile(ctx.instance.store.generatedPdf);
       assert.equal(onDisk.subarray(0, 5).toString('latin1'), '%PDF-');
@@ -415,6 +420,30 @@ test('legacy content schema migrates to the repo design while keeping photos', a
     assert.ok(content.media.some((item) => item.id === 'p-kept-upload'), 'photos should be kept during migration');
     const persisted = JSON.parse(await fsp.readFile(path.join(dataDir, 'content.json'), 'utf8'));
     assert.equal(persisted.schema, 2);
+  } finally {
+    await fsp.rm(dataDir, { recursive: true, force: true });
+  }
+});
+
+test('existing schema-2 data gets the BTS heading without resetting site edits', async () => {
+  const dataDir = await fsp.mkdtemp(path.join(os.tmpdir(), 'sami-bts-test-'));
+  const seed = JSON.parse(await fsp.readFile(path.join(__dirname, '..', 'seed', 'content.json'), 'utf8'));
+  seed.site.brand = 'Edited name';
+  delete seed.cv.btsTitle;
+  fs.writeFileSync(path.join(dataDir, 'content.json'), JSON.stringify(seed, null, 2));
+  const instance = createApp({
+    appRoot: path.resolve(__dirname, '..'),
+    dataDir,
+    adminPassword: 'sami123',
+    sessionSecret: 'test-session-secret-that-is-long-enough',
+    isProduction: false,
+  });
+  try {
+    await instance.ready();
+    assert.equal(instance.store.content.site.brand, 'Edited name');
+    assert.equal(instance.store.content.cv.btsTitle, 'BTS');
+    const pdfText = spawnSync('pdftotext', ['-layout', instance.store.generatedPdf, '-'], { encoding: 'utf8' });
+    if (!pdfText.error && pdfText.status === 0) assert.match(pdfText.stdout, /BTS/);
   } finally {
     await fsp.rm(dataDir, { recursive: true, force: true });
   }

@@ -236,24 +236,49 @@ function drawImageGrid(doc, media, content, helpers) {
     items.push({ media: item, imagePath, aspect: aspectOf(item) });
   }
 
-  if (!items.length) {
-    doc.addPage();
-    doc.font('Body').fontSize(10).fillColor('#55524b');
-    doc.text('No images selected for the CV grid yet.', 56, 80, { width: A4.width - 112, characterSpacing: 0 });
-    return;
-  }
-
   const margin = 30;
   const top = 28;
   const bottomLimit = A4.height - 42;
   const gap = 8;
   const contentWidth = A4.width - margin * 2;
-  const targetHeight = clamp((bottomLimit - top) * 0.225, 138, 178);
-  const rows = buildGridRows(items, contentWidth, gap, targetHeight);
 
   doc.addPage();
-  let y = top;
-  for (const row of rows) {
+
+  // The page 2 heading ("BTS" by default) uses the same style and size as the
+  // PHOTO ASSISTANT CV subtitle on page 1.
+  const pageTitle = clean(content.cv && content.cv.btsTitle);
+  let gridTop = top;
+  if (pageTitle) {
+    const label = pageTitle.toUpperCase();
+    doc.font('BodyMedium').fontSize(9.4).fillColor('#3a3833');
+    const titleHeight = doc.heightOfString(label, { characterSpacing: 1.5 });
+    doc.text(label, margin, top, { width: contentWidth, characterSpacing: 1.5, lineBreak: false });
+    gridTop = top + titleHeight + 10;
+  }
+
+  if (!items.length) {
+    doc.font('Body').fontSize(10).fillColor('#55524b');
+    doc.text('No images selected for the CV grid yet.', margin, gridTop + 8, { width: contentWidth, characterSpacing: 0 });
+    return;
+  }
+
+  const targetHeight = clamp((bottomLimit - gridTop) * 0.225, 138, 178);
+  const rows = buildGridRows(items, contentWidth, gap, targetHeight);
+
+  // If the whole grid can fit on this page with a small, even reduction in
+  // row height, do that instead of pushing the last row onto a third page.
+  // This keeps the default 14 photos on page 2 together with the new heading.
+  const totalRows = rows.reduce((total, row) => total + row.height, 0);
+  const totalGaps = gap * Math.max(0, rows.length - 1);
+  const availableRows = bottomLimit - gridTop - totalGaps;
+  const scale = totalRows > 0 ? Math.min(1, availableRows / totalRows) : 1;
+  const fitToPage = scale < 1 && scale >= 0.75;
+  const rowsToDraw = fitToPage
+    ? rows.map((row) => ({ ...row, height: row.height * scale, centered: true }))
+    : rows;
+
+  let y = gridTop;
+  for (const row of rowsToDraw) {
     if (y + row.height > bottomLimit) {
       doc.addPage();
       y = top;

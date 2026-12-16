@@ -75,6 +75,8 @@ class Store {
     if (!content || typeof content !== 'object') throw new Error('Invalid content file');
     if (!Array.isArray(content.media)) content.media = [];
     if (!content.site || typeof content.site !== 'object') content.site = {};
+    if (!content.cv || typeof content.cv !== 'object') content.cv = {};
+    if (!Object.prototype.hasOwnProperty.call(content.cv, 'btsTitle')) content.cv.btsTitle = 'BTS';
     if (content.pdfMode !== 'custom') content.pdfMode = 'auto';
     if (!content.pdfUpdatedAt) content.pdfUpdatedAt = content.updatedAt || new Date().toISOString();
     if (!content.updatedAt) content.updatedAt = new Date().toISOString();

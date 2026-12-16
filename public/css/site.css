@@ -138,10 +138,8 @@ body.hero-revealed .scroll-hint { opacity: 1; }
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
-  min-height: 100svh;
   margin: 0;
-  padding: 0 5vw;
+  padding: clamp(.65rem, 1.5vh, 1.1rem) 5vw;
 }
 .photo img {
   display: block;
@@ -280,7 +278,7 @@ body.en .site-footer { filter: invert(1); }
 /* ---------- small screens ---------- */
 @media (max-width: 640px) {
   .lang-toggle { top: .6rem; right: .6rem; }
-  .photo { padding: 0 3vw; }
+  .photo { padding: clamp(.55rem, 1.2vh, .85rem) 3vw; }
   .photo img { max-width: 86vw; }
   .bio-panel { padding: 3rem 1.25rem; }
   .footer-links { gap: 1rem 1.25rem; font-size: .7rem; }
