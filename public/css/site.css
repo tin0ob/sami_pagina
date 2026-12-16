@@ -34,7 +34,7 @@ body {
   color: #0a0a0a;
   background: #f2eee5;
 }
-body.en { color: #f5f5f5; }
+body.negative { color: #f5f5f5; }
 
 h1, h2, h3 { font-weight: 600; }
 
@@ -45,7 +45,7 @@ h1, h2, h3 { font-weight: 600; }
   z-index: -1;
   background: url('/backgrounds/fondo3.jpg') center / cover no-repeat;
 }
-body.en .site-bg { filter: invert(1); }
+body.negative .site-bg { filter: invert(1); }
 
 /* ---------- panels ---------- */
 .panel {
@@ -86,8 +86,8 @@ body.en .site-bg { filter: invert(1); }
 }
 
 /* ---------- english mode: hero ---------- */
-body.en .logo { filter: invert(1) drop-shadow(0 2px 8px rgba(0, 0, 0, .45)); }
-body.en .scroll-hint {
+body.negative .logo { filter: invert(1) drop-shadow(0 2px 8px rgba(0, 0, 0, .45)); }
+body.negative .scroll-hint {
   color: #f5f5f5;
   text-shadow: 0 1px 6px rgba(0, 0, 0, .65);
 }
@@ -150,7 +150,7 @@ body.hero-revealed .scroll-hint { opacity: 1; }
   height: auto;
   object-fit: contain;
 }
-body.en .photo img { filter: invert(1); }
+body.negative .photo img { filter: invert(1); }
 
 /* ---------- section 3: bio ---------- */
 .bio-panel {
@@ -174,7 +174,7 @@ body.en .photo img { filter: invert(1); }
 .bio-inner li { font-size: clamp(.95rem, 1.05vw, 1.25rem); line-height: 1.9; opacity: .9; }
 
 /* english mode: bio text goes white over the inverted photo */
-body.en .bio-panel {
+body.negative .bio-panel {
   --bio-bg: #111;
   --bio-fg: #fff;
 }
@@ -196,7 +196,7 @@ body.en .lng-en { display: block; }
   color: #f5f5f5;
   text-align: center;
 }
-body.en .site-footer { filter: invert(1); }
+body.negative .site-footer { filter: invert(1); }
 .footer-brand {
   margin: 0;
   font-size: clamp(1.55rem, 2.4vw, 2.05rem);

@@ -108,6 +108,9 @@ test('portfolio site: public pages, auth, content, media, PDF and safety', async
 
       const index = await request(ctx.base, 'GET', '/');
       assert.equal(index.response.status, 200);
+      assert.match(index.text, /<html lang="en">/);
+      assert.match(index.text, /<body class="en">/);
+      assert.match(index.text, /data-lang="en" class="active">EN<\/button>[\s\S]*data-lang="es">ES<\/button>/);
       assert.match(index.text, /class="site-bg"/);
       assert.match(index.text, /class="lang-toggle"/);
       assert.match(index.text, /class="gallery" id="gallery"/);
@@ -117,6 +120,12 @@ test('portfolio site: public pages, auth, content, media, PDF and safety', async
       assert.ok(!index.text.includes('class="topbar"'));
       assert.ok(!index.text.includes('work-intro'));
       assert.match(index.text, /site-content\.js/);
+
+      const css = await request(ctx.base, 'GET', '/css/site.css');
+      assert.equal(css.response.status, 200);
+      assert.match(css.text, /body\.negative \.photo img \{ filter: invert\(1\); \}/);
+      assert.match(css.text, /body\.negative \.site-footer \{ filter: invert\(1\); \}/);
+      assert.ok(!css.text.includes('body.en .photo img'));
 
       const admin = await request(ctx.base, 'GET', '/admin');
       assert.equal(admin.response.status, 200);

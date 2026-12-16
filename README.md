@@ -1,6 +1,6 @@
 # Samuel Guajardo — portfolio
 
-A complete portfolio for Samuel: the **original repo design** with its fixed *fondo 3* background, the inverted background in English mode, logo hero, vertical photo scroll and biography — plus a password-protected admin and an automatically generated CV PDF.
+A complete portfolio for Samuel: the **original repo design** with its fixed *fondo 3* background, the negative/inverted version in Spanish mode, logo hero, vertical photo scroll and biography — plus a password-protected admin and an automatically generated CV PDF.
 
 **Live:** <https://sami.c0ns.gripe/> · **Admin:** <https://sami.c0ns.gripe/admin> (password `sami123`) · **CV:** <https://sami.c0ns.gripe/portfolio.pdf> · **GitHub:** <https://github.com/tin0ob/sami_pagina>
 
@@ -8,12 +8,12 @@ A complete portfolio for Samuel: the **original repo design** with its fixed *fo
 
 The public site deliberately follows the original `index.html` from the repo:
 
-- Fixed background image (`fondo/fondo3`) with the **negative/inverted version when switching to English** (`body.en`): background, logo, every gallery photo, the biography text and the footer all invert.
-- Only the original language toggle (ES/EN) and dots navigation are fixed on top — no top bar, no chapter cards, no extra panels.
+- Fixed background image (`fondo/fondo3`) with the **negative/inverted version when switching to Spanish** (`body.negative`): background, logo, every gallery photo, the biography text and the footer all invert. English is the normal/positive version.
+- Only the original language toggle (**EN first, ES second**) and dots navigation are fixed on top — no top bar, no chapter cards, no extra panels.
 - The logo hero with its scroll hint and 3-second reveal.
 - The old horizontal carousel is replaced by a **vertical scroll**: every photo keeps its ratio and fits the viewport (`max-height: 78svh; max-width: 86vw`), with compact spacing between pictures and no captions or extra chrome on top of them.
 - At the end: the biography with the **Obra / Selected works** list, then a footer in the **Patri-site format** — centred wordmark, small subtitle and a row of icon + text links for **Instagram, email, WhatsApp and CV**. On small screens the labels collapse to icons, like Patri's footer.
-- The languages are Spanish by default, English via the toggle. The chosen language is stored in `localStorage` (`sg:lang`).
+- The site is in English by default; Spanish is the second toggle option and activates the negative version. The chosen language is stored in `localStorage` (`sg:lang`).
 
 All copy and photos are editable from the admin. The typeface, colours and background are fixed to the repo design; the old Design tab was removed on purpose.
 
@@ -223,7 +223,7 @@ With plain `docker compose`, the volume is usually named `app_sami-data` (projec
 - `src/validate.js` — server-side validation/whitelisting for the simplified content and CV fields.
 - `src/store.js` — atomic JSON persistence, seeded data bootstrap, schema migration, PDF paths.
 - `src/auth.js` — HMAC-signed seven-day cookie, constant-time password comparison, login rate limiting.
-- `public/index.html`, `public/css/site.css`, `public/js/site.js` — public site following the original repo design: fixed inverted background, logo hero, vertical gallery, biography and Patri-style footer.
+- `public/index.html`, `public/css/site.css`, `public/js/site.js` — public site following the original repo design: fixed background (negative in Spanish), logo hero, vertical gallery, biography and Patri-style footer.
 - `public/admin/` — admin login, forms and image workspace.
 - `public/images/`, `public/thumbs/`, `public/pdf-images/` — optimised seed photo variants.
 - `public/fonts/` — self-hosted Playfair Display plus TTF files used by PDFKit.

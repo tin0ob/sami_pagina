@@ -14,7 +14,7 @@
   const state = {
     lang: (function () {
       try {
-        return localStorage.getItem('sg:lang') || localStorage.getItem('sami:lang') || 'es';
+        return localStorage.getItem('sg:lang') || localStorage.getItem('sami:lang') || 'en';
       } catch (_) {
         return 'es';
       }
@@ -50,6 +50,7 @@
 
   function applyState() {
     document.body.classList.toggle('en', state.lang === 'en');
+    document.body.classList.toggle('negative', state.lang === 'es');
     document.documentElement.lang = state.lang;
     document.querySelectorAll('#lang-toggle button[data-lang]').forEach((button) => {
       const active = button.dataset.lang === state.lang;
